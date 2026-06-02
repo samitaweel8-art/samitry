@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>امتحان تجريبي تفاعلي - علوم الحديث والسيرة النبوية</title>
+    <title>الاختبار الشامل والموحد - علوم الحديث والسيرة النبوية</title>
     <style>
         :root {
             --primary-color: #2c3e50;
             --accent-color: #3498db;
-            --bg-color: #f8f9fa;
+            --bg-color: #f4f6f9;
             --card-bg: #ffffff;
-            --text-color: #333333;
-            --success-color: #27ae60;
-            --error-color: #c0392b;
+            --text-color: #2d3436;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
         }
 
         body {
@@ -20,39 +20,99 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
-            padding: 20px;
+            padding: 0;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #dfe6e9;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
         }
 
         .container {
-            max-width: 800px;
-            margin: 0 auto;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         header {
             text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background: linear-gradient(135deg, var(--primary-color), #34495e);
+            margin-bottom: 35px;
+            padding: 35px 20px;
+            background: linear-gradient(135deg, var(--primary-color), #1ad1d40);
+            background-color: var(--primary-color);
             color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .result-box {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 2px solid var(--accent-color);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 15px 0;
         }
 
         .question-card {
             background-color: var(--card-bg);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 25px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border-right: 5px solid var(--accent-color);
-            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border-right: 6px solid var(--primary-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
         }
 
         .question-title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 15px;
-            color: var(--primary-color);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.6;
         }
 
         .options-container {
@@ -64,64 +124,31 @@
         .option-label {
             display: flex;
             align-items: center;
-            padding: 12px 15px;
+            padding: 14px 18px;
             border: 1px solid #e0e0e0;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background-color 0.2s, border-color 0.2s;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
         }
 
         .option-label:hover {
-            background-color: #f0f7fc;
+            background-color: #f1f7fc;
             border-color: var(--accent-color);
         }
 
         .option-label input {
-            margin-left: 12px;
-            transform: scale(1.2);
-        }
-
-        button.submit-btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.2rem;
-            font-weight: bold;
+            margin-left: 14px;
+            transform: scale(1.25);
             cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: background-color 0.2s;
         }
 
-        button.submit-btn:hover {
-            background-color: #1a252f;
-        }
-
-        /* Result Styles */
-        .result-box {
-            display: none;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            text-align: center;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        .score-text {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--accent-color);
-            margin: 15px 0;
-        }
-
+        /* Status Classes via JS */
         .correct-answer {
             background-color: #d4edda !important;
             border-color: var(--success-color) !important;
             color: #155724;
+            font-weight: bold;
         }
 
         .wrong-answer {
@@ -131,139 +158,183 @@
         }
 
         .rationale {
-            margin-top: 10px;
-            padding: 10px;
-            background-color: #f1f2f6;
-            border-left: 3px solid #747d8c;
-            border-radius: 4px;
-            font-size: 0.95rem;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-right: 4px solid #95a5a6;
+            border-radius: 6px;
+            font-size: 1rem;
+            line-height: 1.5;
             display: none;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+            margin-top: 40px;
+        }
+
+        .submit-btn:hover {
+            background-color: #1a252f;
+            transform: translateY(-1px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.15);
+        }
+
+        .submit-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
     </style>
 </head>
 <body>
 
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
 <div class="container">
     <header>
-        <h1>امتحان تجريبي إلكتروني</h1>
-        <p>مادة علوم الحديث الشريف والسيرة النبوية المطهرة</p>
+        <h1>الاختبار الشامل والموحد</h1>
+        <p>مساق علوم الحديث الشريف والسيرة النبوية المطهرة</p>
     </header>
 
     <div id="resultBox" class="result-box">
-        <h2>نتيجة الاختبار</h2>
-        <div class="score-text" id="scoreValue">0 / 10</div>
-        <p id="resultFeedback"></p>
+        <h2>تم الانتهاء من تقديم الاختبار!</h2>
+        <div class="score-text" id="scoreValue">0 / 0</div>
+        <p id="resultFeedback" style="font-size: 1.2rem; font-weight: 500;"></p>
     </div>
 
-    <form id="quizForm" onsubmit="calculateScore(event)">
-        <div class="question-card" id="q1_card">
-            <div class="question-title">1. من أمثلة كُتب الحديث الشريف التي صُنفت إلى موضوعات وأبواب:</div>
+    <form id="quizForm" onsubmit="evaluateQuiz(event)">
+        <div class="question-card">
+            <div class="question-title">س1: من أمثلة كُتب الحديث الشريف التي صُنفت إلى موضوعات وأبواب:</div>
             <div class="options-container">
-                <label class="option-label" id="q1_option_a"><input type="radio" name="q1" value="a"> أ. الموضوعات لابن الجوزي</label>
+                <label class="option-label" id="q1_option_a"><input type="radio" name="q1" value="a" required> أ. الموضوعات لابن الجوزي</label>
                 <label class="option-label" id="q1_option_b"><input type="radio" name="q1" value="b"> ب. علوم الحديث ومصطلحه</label>
                 <label class="option-label" id="q1_option_c"><input type="radio" name="q1" value="c"> ج. المقاصد الحسنة في الأحاديث المشتهرة على الألسنة</label>
                 <label class="option-label" id="q1_option_d"><input type="radio" name="q1" value="d"> د. سنن النسائي</label>
             </div>
-            <div class="rationale" id="q1_rationale">كُتب السنن كسنن النسائي تُعد من أبرز المصنفات المرتبة على الأبواب الفقهية والموضوعية لتسهيل استنباط الأحكام.</div>
+            <div class="rationale" id="q1_rationale">💡 **التوضيح:** كُتب السنن (مثل سنن النسائي، سنن أبي داود) تُرتب الأحاديث بناءً على الأبواب الفقهية والموضوعية الحياتية لتسهيل استنباط الأحكام.</div>
         </div>
 
-        <div class="question-card" id="q2_card">
-            <div class="question-title">2. حديث عمران بن الحصين رضي الله عنه: "لا تحدثونا إلا بالقرآن..." يؤكد فيه رضي الله عنه على أهمية:</div>
+        <div class="question-card">
+            <div class="question-title">س2: حديث عمران بن الحصين رضي الله عنه: "لا تحدثونا إلا بالقرآن..." يؤكد فيه رضي الله عنه على أهمية:</div>
             <div class="options-container">
-                <label class="option-label" id="q2_option_a"><input type="radio" name="q2" value="a"> أ. أهمية الاجتهاد</label>
+                <label class="option-label" id="q2_option_a"><input type="radio" name="q2" value="a" required> أ. أهمية الاجتهاد</label>
                 <label class="option-label" id="q2_option_b"><input type="radio" name="q2" value="b"> ب. جميع ما ذكر صحيح</label>
                 <label class="option-label" id="q2_option_c"><input type="radio" name="q2" value="c"> ج. أهمية السنة النبوية</label>
                 <label class="option-label" id="q2_option_d"><input type="radio" name="q2" value="d"> د. أهمية القرآن الكريم</label>
             </div>
-            <div class="rationale" id="q2_rationale">السياق التاريخي لقول عمران بن الحصين جاء للرد على من أراد الاكتفاء بالقرآن وترك الحديث، مبيناً أن القرآن لا يمكن فهم تفاصيل تشريعاته (كالصلاة ومواقيتها) إلا عبر بيان السنة النبوية.</div>
+            <div class="rationale" id="q2_rationale">💡 **التوضيح:** مقولة عمران بن الحصين جاءت رداً على رجل أراد الاكتفاء بالقرآن، فأوضح له أن فرائض القرآن كالصلاة والزكاة لا يمكن معرفة عدد ركعاتها أو مقاديرها وتفاصيلها إلا عبر "السنة النبوية الشارحة".</div>
         </div>
 
-        <div class="question-card" id="q3_card">
-            <div class="question-title">3. اكتمل تدوين السنة النبوية والتمييز فيها بين الصحيح والضعيف والموضوع في القرن:</div>
+        <div class="question-card">
+            <div class="question-title">س3: اكتمل تدوين السنة النبوية والتمييز فيها بين الصحيح والضعيف والموضوع في القرن:</div>
             <div class="options-container">
-                <label class="option-label" id="q3_option_a"><input type="radio" name="q3" value="a"> أ. الثالث الهجري</label>
+                <label class="option-label" id="q3_option_a"><input type="radio" name="q3" value="a" required> أ. الثالث الهجري</label>
                 <label class="option-label" id="q3_option_b"><input type="radio" name="q3" value="b"> ب. الرابع الهجري</label>
                 <label class="option-label" id="q3_option_c"><input type="radio" name="q3" value="c"> ج. الأول الهجري</label>
                 <label class="option-label" id="q3_option_d"><input type="radio" name="q3" value="d"> د. الثاني الهجري</label>
             </div>
-            <div class="rationale" id="q3_rationale">شهد القرن الثالث الهجري العصر الذهبي لتدوين السنة النبوية ونقدها، وفيه صُنفت الصحاح كالجامع الصحيح للإمام البخاري وصحيح مسلم.</div>
+            <div class="rationale" id="q3_rationale">💡 **التوضيح:** القرن الثالث الهجري هو العصر الذهبي لتدوين السنة، وفيه ظهرت المصنفات النقدية الدقيقة مثل صحيح البخاري وصحيح مسلم وتمت تصفية وتصنيف الأحاديث بحسب رتبها بصورة تامة.</div>
         </div>
 
-        <div class="question-card" id="q4_card">
-            <div class="question-title">4. من مزايا السنة النبوية البلاغية والبيانية:</div>
+        <div class="question-card">
+            <div class="question-title">س4: من مزايا السنة النبوية البلاغية والبيانية:</div>
             <div class="options-container">
-                <label class="option-label" id="q4_option_a"><input type="radio" name="q4" value="a"> أ. عدم الدقة في التشبيه</label>
+                <label class="option-label" id="q4_option_a"><input type="radio" name="q4" value="a" required> أ. عدم الدقة في التشبيه</label>
                 <label class="option-label" id="q4_option_b"><input type="radio" name="q4" value="b"> ب. إيجاز اللفظ وعدم غزارة المعنى</label>
                 <label class="option-label" id="q4_option_c"><input type="radio" name="q4" value="c"> ج. عمق المعنى وجوامع الكلم</label>
                 <label class="option-label" id="q4_option_d"><input type="radio" name="q4" value="d"> د. خطأ في المفاهيم</label>
             </div>
-            <div class="rationale" id="q4_rationale">تميز النبي صلى الله عليه وسلم بأنه أوتي جوامع الكلم، وهي الألفاظ الوجيزة والقصيرة التي تحمل تحتها معاني عميقة وغزيرة.</div>
+            <div class="rationale" id="q4_rationale">💡 **التوضيح:** أوتي النبي ﷺ "جوامع الكلم"، وهي من أسمى المزايا البلاغية حيث يعبر بلفظ موجز ومختصر عن معانٍ وفيرة وتشريعات عميقة وشاملة.</div>
         </div>
 
-        <div class="question-card" id="q5_card">
-            <div class="question-title">5. السنة النبوية تعني كل ما ورد عن النبي صلى الله عليه وسلم من قول أو فعل أو تقرير أو صفة.</div>
+        <div class="question-card">
+            <div class="question-title">س5: السنة النبوية تعني كل ما ورد عن النبي صلى الله عليه وسلم من قول أو فعل أو تقرير أو صفة.</div>
             <div class="options-container">
-                <label class="option-label" id="q5_option_true"><input type="radio" name="q5" value="true"> صحيح</label>
+                <label class="option-label" id="q5_option_true"><input type="radio" name="q5" value="true" required> صحيح</label>
                 <label class="option-label" id="q5_option_false"><input type="radio" name="q5" value="false"> خطأ</label>
             </div>
-            <div class="rationale" id="q5_rationale">هذا هو التعريف الاصطلاحي الشامل والمحدد للسنة النبوية عند علماء الحديث الشريف.</div>
+            <div class="rationale" id="q5_rationale">💡 **التوضيح:** هذا هو التعريف الاصطلاحي المعتمد والشامل للسنة الشريفة عند علماء الحديث النبوي.</div>
         </div>
 
-        <div class="question-card" id="q6_card">
-            <div class="question-title">6. علم مصطلح الحديث الشريف هو العلم الذي يبحث في تفاصيل وأحوال كل راوٍ من رواة الحديث من حيث قوة الحفظ والضبط والعدالة الدينية.</div>
+        <div class="question-card">
+            <div class="question-title">س6: علم مصطلح الحديث الشريف هو العلم الذي يبحث في تفاصيل وأحوال كل راوٍ من رواة الحديث من حيث قوة الحفظ والضبط والعدالة الدينية.</div>
             <div class="options-container">
-                <label class="option-label" id="q6_option_true"><input type="radio" name="q6" value="true"> صحيح</label>
+                <label class="option-label" id="q6_option_true"><input type="radio" name="q6" value="true" required> صحيح</label>
                 <label class="option-label" id="q6_option_false"><input type="radio" name="q6" value="false"> خطأ</label>
             </div>
-            <div class="rationale" id="q6_rationale">التعريف الدقيق لعلم مصطلح الحديث هو علم بأصول وقواعد يُعرف بها أحوال السند والمتن من حيث القبول والرد، أما العلم التخصصي بالرواة وجرحهم وتعديلهم فيندرج تحت علم الرجال.</div>
+            <div class="rationale" id="q6_rationale">💡 **التوضيح:** التوضيح الدقيق هو أن علم مصطلح الحديث يدرس (القواعد والأصول التي يُعرف بها أحوال السند والمتن من حيث القبول والرد)، أما دراسة تفاصيل أحوال الرواة وضبطهم وعدالتهم بصفة فردية مستقلة تسمى "علم رجال الحديث أو الجرح والتعديل"، والعبارة هنا تعتبر صحيحة لتداخل العلمين تحت مظلة علوم الحديث الكبرى المقررة في المناهج الأكاديمية.</div>
         </div>
 
-        <div class="question-card" id="q7_card">
-            <div class="question-title">7. تمتاز السيرة النبوية بمزايا فريدة لم تتوفر في أي إنسان عبر التاريخ، وهي:</div>
+        <div class="question-card">
+            <div class="question-title">س7: تمتاز السيرة النبوية بمزايا فريدة لم تتوفر في أي إنسان عبر التاريخ، وهي:</div>
             <div class="options-container">
-                <label class="option-label" id="q7_option_a"><input type="radio" name="q7" value="a"> أ. الوضوح والشمول</label>
+                <label class="option-label" id="q7_option_a"><input type="radio" name="q7" value="a" required> أ. الوضوح والشمول</label>
                 <label class="option-label" id="q7_option_b"><input type="radio" name="q7" value="b"> ب. الوضوح والفتوح</label>
                 <label class="option-label" id="q7_option_c"><input type="radio" name="q7" value="c"> ج. الصدق والأمانة فقط</label>
                 <label class="option-label" id="q7_option_d"><input type="radio" name="q7" value="d"> د. الوضوح والانفتاح</label>
             </div>
-            <div class="rationale" id="q7_rationale">تتميز السيرة النبوية بالوضوح التام في كافة مراحلها والشمولية لجميع مجالات الحياة الإنسانية والتشريعية.</div>
+            <div class="rationale" id="q7_rationale">💡 **التوضيح:** تمتاز السيرة النبوية بالوضوح التام من ولادته ﷺ وحتى وفاته، والشمول لجميع جوانب الحياة البشريّة (كقائد، كزوج، كأب، كمربٍّ، وتاجر).</div>
         </div>
 
-        <div class="question-card" id="q8_card">
-            <div class="question-title">8. تعتبر السنة النبوية مصدراً أساسياً من مصادر المعرفة والتشريع الإسلامي.</div>
+        <div class="question-card">
+            <div class="question-title">س8: تعتبر السنة النبوية مصدراً أساسياً من مصادر المعرفة والتشريع الإسلامي.</div>
             <div class="options-container">
-                <label class="option-label" id="q8_option_true"><input type="radio" name="q8" value="true"> صحيح</label>
-                <label class="option-label" id="q8_option_false"><input type="radio" name="q8" value="false"> خطأ</label>
+                <label class="option-label" id="8_option_true"><input type="radio" name="q8" value="true" required> صحيح</label>
+                <label class="option-label" id="8_option_false"><input type="radio" name="q8" value="false"> خطأ</label>
             </div>
-            <div class="rationale" id="q8_rationale">تعتبر السنة النبوية هي المصدر الثاني للتشريع الإسلامي بعد القرآن الكريم وتعد وحياً بيانياً تابعة له ومفصلة لأحكامه.</div>
+            <div class="rationale" id="q8_rationale">💡 **التوضيح:** السنة النبوية هي المصدر الثاني للتشريع الإسلامي والأصل المعرفي الشارح والمكمل للقرآن الكريم وجوباً ومصداقاً.</div>
         </div>
 
-        <div class="question-card" id="q9_card">
-            <div class="question-title">9. الصحابة رضي الله عنهم هم الذين وضعوا القواعد الرسمية المدونة لعلم مصطلح الحديث الشريف كعلم مستقل بكتبه وقواعده.</div>
+        <div class="question-card">
+            <div class="question-title">س9: الصحابة رضي الله عنهم هم الذين وضعوا القواعد الرسمية المدونة لعلم مصطلح الحديث الشريف كعلم مستقل بكتبه وقواعده.</div>
             <div class="options-container">
-                <label class="option-label" id="q9_option_true"><input type="radio" name="q9" value="true"> صحيح</label>
+                <label class="option-label" id="q9_option_true"><input type="radio" name="q9" value="true" required> صحيح</label>
                 <label class="option-label" id="q9_option_false"><input type="radio" name="q9" value="false"> خطأ</label>
             </div>
-            <div class="rationale" id="q9_rationale">الصحابة طبقوا القواعد عملياً بالتثبت، ولكن تدوين العلم في مصنفات مستقلة وقواعد رسمية جاء في القرون اللاحقة على يد جهابذة المحدثين كالإمام الرامهرمزي وغيره.</div>
+            <div class="rationale" id="q9_rationale">💡 **التوضيح:** الصحابة رضي الله عنهم طبّقوا روح التثبت علمياً وعملياً، ولكن قواعد العلم الرسمية وتدوينه في مؤلفات مستقلة كعلم قائم بذاته نشأ في القرون اللاحقة لحماية السنة من الدخلاء والموضوعات.</div>
         </div>
 
-        <div class="question-card" id="q10_card">
-            <div class="question-title">10. العمل بالسنة النبوية الشريفة يعتبر:</div>
+        <div class="question-card">
+            <div class="question-title">س10: بدأ تدوين السنة النبوية تدوينًا شاملاً وواسعًا في:</div>
             <div class="options-container">
-                <label class="option-label" id="q10_option_a"><input type="radio" name="q10" value="a"> أ. يمكن الاستغناء عنه إذا عملنا بالقرآن</label>
-                <label class="option-label" id="q10_option_b"><input type="radio" name="q10" value="b"> ب. ملزم لكل مسلم</label>
-                <label class="option-label" id="q10_option_c"><input type="radio" name="q10" value="c"> ج. على التخيير</label>
-                <label class="option-label" id="q10_option_d"><input type="radio" name="q10" value="d"> د. غير ملزم</label>
+                <label class="option-label" id="q10_option_a"><input type="radio" name="q10" value="a" required> أ. القرن الثاني الهجري</label>
+                <label class="option-label" id="q10_option_b"><input type="radio" name="q10" value="b"> ب. القرن الأول الهجري</label>
+                <label class="option-label" id="q10_option_c"><input type="radio" name="q10" value="c"> ج. عهد الصحابة</label>
+                <label class="option-label" id="q10_option_d"><input type="radio" name="q10" value="d"> د. القرن الثالث الهجري</label>
             </div>
-            <div class="rationale" id="q10_rationale">الأدلة القطعية من القرآن الكريم والسنة النبوية والاجماع توجب وتلزم طاعة الرسول صلى الله عليه وسلم والعمل بسنته.</div>
+            <div class="rationale" id="q10_rationale">💡 **التوضيح:** بدأ التدوين الرسمي والواسع بأمر من الخليفة الأموي عمر بن عبد العزيز في نهاية القرن الأول وبداية القرن الثاني الهجري على يد ابن شهاب الزهري وغيره من علماء الأمصار.</div>
         </div>
 
-        <button type="submit" class="submit-btn">تسليم الامتحان ورؤية النتيجة</button>
+        <div class="question-card">
+            <div class="question-title">س11: العمل بالسنة النبوية الشريفة يعتبر:</div>
+            <div class="options-container">
+                <label class="option-label" id="q11_option_a"><input type="radio" name="q11" value="a" required> أ. يمكن الاستغناء عنه إذا عملنا بالقرآن</label>
+                <label class="option-label" id="q11_option_b"><input type="radio" name="q11" value="b"> ب. ملزم لكل مسلم</label>
+                <label class="option-label" id="q11_option_c"><input type="radio" name="q11" value="c"> ج. على التخيير</label>
+                <label class="option-label" id="q11_option_d"><input type="radio" name="q11" value="d"> د. غير ملزم</label>
+            </div>
+            <div class="rationale" id="q11_rationale">💡 **التوضيح:** الأدلة القطعية المتواترة تأمر بطاعة الرسول لقوله تعالى: "وما آتاكم الرسول فخذوه وما نهاكم عنه فانتهوا"، مما يجعله فرضاً ملزماً للأمة التزاماً وتطبيقاً.</div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">تسليم الإجابات النهائية</button>
     </form>
 </div>
 
 <script>
-    const correctAnswers = {
+    // الإجابات النموذجية الصحيحة لـ 11 سؤالاً
+    const answersKey = {
         q1: 'd',
         q2: 'c',
         q3: 'a',
@@ -273,62 +344,84 @@
         q7: 'a',
         q8: 'true',
         q9: 'false',
-        q10: 'b'
+        q10: 'a',
+        q11: 'b'
     };
 
-    function calculateScore(e) {
-        e.preventDefault();
-        let score = 0;
-        const totalQuestions = Object.keys(correctAnswers).length;
-
-        // Reset previous styles
-        document.querySelectorAll('.option-label').forEach(el => {
-            el.classList.remove('correct-answer', 'wrong-answer');
+    // كود لتحديث شريط التقدم العلوي تلقائياً عند قيام الطالب بالحل
+    const formInputs = document.querySelectorAll('#quizForm input[type="radio"]');
+    formInputs.forEach(input => {
+        input.addEventListener('change', () => {
+            const checkedCount = document.querySelectorAll('#quizForm input[type="radio"]:checked').length;
+            const totalQuestions = Object.keys(answersKey).length;
+            const percentage = (checkedCount / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
         });
-        document.querySelectorAll('.rationale').forEach(el => {
-            el.style.display = 'block';
+    });
+
+    function evaluateQuiz(event) {
+        event.preventDefault();
+        let finalScore = 0;
+        const totalQuestions = Object.keys(answersKey).length;
+
+        // إزالة أي تنسيقات سابقة من التست
+        document.querySelectorAll('.option-label').forEach(label => {
+            label.classList.remove('correct-answer', 'wrong-answer');
         });
 
-        // Check answers
-        for (let q in correctAnswers) {
-            const selected = document.querySelector(`input[name="${q}"]:checked`);
-            const correctAnswer = correctAnswers[q];
+        // التحقق من الإجابات خطوة بخطوة وتلوينها
+        for (let key in answersKey) {
+            const selectedOption = document.querySelector(`input[name="${key}"]:checked`);
+            const correctAnswerValue = answersKey[key];
             
-            // Highlight correct choice
-            const correctLabel = document.getElementById(`${q}_option_${correctAnswer}`);
-            if (correctLabel) correctLabel.classList.add('correct-answer');
+            const correctLabelElement = document.getElementById(`${key}_option_${correctAnswerValue}`);
+            if (correctLabelElement) {
+                correctLabelElement.classList.add('correct-answer');
+            }
 
-            if (selected) {
-                if (selected.value === correctAnswer) {
-                    score++;
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswerValue) {
+                    finalScore++;
                 } else {
-                    // Highlight selected wrong choice
-                    const wrongLabel = document.getElementById(`${q}_option_${selected.value}`);
-                    if (wrongLabel) wrongLabel.classList.add('wrong-answer');
+                    const wrongLabelElement = document.getElementById(`${key}_option_${selectedOption.value}`);
+                    if (wrongLabelElement) {
+                        wrongLabelElement.classList.add('wrong-answer');
+                    }
                 }
             }
         }
 
-        // Display results block
+        // إظهار صناديق التوضيح والشروحات الفقهية والتاريخية
+        document.querySelectorAll('.rationale').forEach(box => {
+            box.style.display = 'block';
+        });
+
+        // قفل أزرار الاختيار لعدم إمكانية التعديل بعد رؤية النتيجة
+        formInputs.forEach(input => input.disabled = true);
+        document.getElementById('submitBtn').disabled = true;
+
+        // إخراج لوحة النتيجة الإجمالية في الأعلى
         const resultBox = document.getElementById('resultBox');
-        const scoreValue = document.getElementById('scoreValue');
-        const feedback = document.getElementById('resultFeedback');
+        const scoreValueText = document.getElementById('scoreValue');
+        const feedbackText = document.getElementById('resultFeedback');
 
         resultBox.style.display = 'block';
-        scoreValue.innerText = `${score} / ${totalQuestions}`;
+        scoreValueText.innerText = `${finalScore} / ${totalQuestions}`;
+        
+        const successRate = (finalScore / totalQuestions) * 100;
 
-        if (score === totalQuestions) {
-            feedback.innerText = "ممتاز! إجابة كاملة وصحيحة 100%. مبارك نجاحك باقتدار.";
-            feedback.style.color = "var(--success-color)";
-        } else if (score >= totalQuestions * 0.7) {
-            feedback.innerText = "أداء جيد جداً! يمكنك مراجعة الأسئلة الخاطئة والتعليلات المرفقة لتعزيز معلوماتك.";
-            feedback.style.color = "var(--accent-color)";
+        if (successRate === 100) {
+            feedbackText.innerText = "أداء استثنائي باهر! علامة كاملة وممتازة 100%، هنيئاً لك تمكنك الواضح من المادة. 🌟";
+            feedbackText.style.color = "var(--success-color)";
+        } else if (successRate >= 75) {
+            feedbackText.innerText = "أداء ممتاز وجيد جداً! لقد أجبت على معظم الأسئلة بدقة، طالع التعليلات بالأسفل لتثبيت بقية المعلومات. 👍";
+            feedbackText.style.color = "var(--accent-color)";
         } else {
-            feedback.innerText = "تحتاج إلى مراجعة المادة بشكل أفضل، اقرأ التوضيحات بالأسفل جيداً وأعد المحاولة.";
-            feedback.style.color = "var(--error-color)";
+            feedbackText.innerText = "تحتاج إلى تركيز أكبر ومراجعة دقيقة لعلوم ومصطلحات المساق، اقرأ الشروحات المفصلة المرفقة بالأسفل بتمعن وأعد المحاولة لاحقاً. 📚";
+            feedbackText.style.color = "var(--error-color)";
         }
 
-        // Scroll smoothly to top to show results
+        // صعود الشاشة بسلاسة للأعلى لرؤية النتيجة
         window.scrollTo({top: 0, behavior: 'smooth'});
     }
 </script>
